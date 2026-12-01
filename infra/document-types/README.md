@@ -91,6 +91,11 @@ Groups every income-related leaf document type into a single BDA project.
 |------|-----------|
 | Custom | 1099-consolidated-summary |
 
+## professional_licenses
+| Type | Blueprint |
+|------|-----------|
+| Custom | tradesman-license-application |
+
 ## supporting_records
 Groups the remaining lower-volume leaf document types into a single BDA project.
 

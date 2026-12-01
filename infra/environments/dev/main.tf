@@ -74,8 +74,9 @@ locals {
 # --- ECR ---
 
 module "ecr" {
-  source = "../../modules/container-image-repository"
-  name   = "${var.project_name}-${var.environment}"
+  source       = "../../modules/container-image-repository"
+  name         = "${var.project_name}-${var.environment}"
+  is_temporary = var.is_temporary
 }
 
 # --- Storage ---
@@ -84,6 +85,7 @@ module "input_bucket" {
   source                         = "../../modules/storage"
   name                           = "${local.service_name}-dde-input"
   service_principals_with_access = ["bedrock.amazonaws.com"]
+  is_temporary                   = var.is_temporary
 
   lifecycle_rules = [
     {
@@ -113,6 +115,7 @@ module "output_bucket" {
   source                         = "../../modules/storage"
   name                           = "${local.service_name}-dde-output"
   service_principals_with_access = ["bedrock.amazonaws.com"]
+  is_temporary                   = var.is_temporary
 
   lifecycle_rules = [{
     id              = "expire-results"
@@ -132,6 +135,7 @@ module "document_metadata" {
   table_name    = "${local.service_name}-document-metadata"
   hash_key      = "fileName"
   ttl_attribute = "ttl"
+  is_temporary  = var.is_temporary
 
   global_secondary_indexes = [
     {
@@ -172,9 +176,10 @@ module "document_metadata" {
 }
 
 module "api_keys" {
-  source     = "../../modules/nosql"
-  table_name = "${local.service_name}-api-keys"
-  hash_key   = "keyHash"
+  source       = "../../modules/nosql"
+  table_name   = "${local.service_name}-api-keys"
+  hash_key     = "keyHash"
+  is_temporary = var.is_temporary
 
   global_secondary_indexes = [
     {
@@ -189,9 +194,10 @@ module "api_keys" {
 
 
 module "tenants" {
-  source     = "../../modules/nosql"
-  table_name = "${local.service_name}-tenants"
-  hash_key   = "tenantId"
+  source       = "../../modules/nosql"
+  table_name   = "${local.service_name}-tenants"
+  hash_key     = "tenantId"
+  is_temporary = var.is_temporary
 }
 
 module "tenant_request_counts" {
@@ -200,6 +206,7 @@ module "tenant_request_counts" {
   hash_key      = "tenantId"
   sort_key      = "date"
   ttl_attribute = "ttl"
+  is_temporary  = var.is_temporary
 }
 
 module "audit_events" {
@@ -208,6 +215,7 @@ module "audit_events" {
   hash_key      = "tenantId"
   sort_key      = "timestamp#eventId"
   ttl_attribute = "ttl"
+  is_temporary  = var.is_temporary
 
   global_secondary_indexes = [
     {
@@ -227,17 +235,19 @@ module "audit_events" {
   ]
 }
 module "extraction_rules" {
-  source     = "../../modules/nosql"
-  table_name = "${local.service_name}-extraction-rules"
-  hash_key   = "tenantId"
-  sort_key   = "documentType"
+  source       = "../../modules/nosql"
+  table_name   = "${local.service_name}-extraction-rules"
+  hash_key     = "tenantId"
+  sort_key     = "documentType"
+  is_temporary = var.is_temporary
 }
 
 module "document_categories" {
-  source     = "../../modules/nosql"
-  table_name = "${local.service_name}-document-categories"
-  hash_key   = "tenantId"
-  sort_key   = "categoryName"
+  source       = "../../modules/nosql"
+  table_name   = "${local.service_name}-document-categories"
+  hash_key     = "tenantId"
+  sort_key     = "categoryName"
+  is_temporary = var.is_temporary
 }
 
 module "document_batches" {
@@ -245,6 +255,7 @@ module "document_batches" {
   table_name    = "${local.service_name}-document-batches"
   hash_key      = "batchId"
   ttl_attribute = "ttl"
+  is_temporary  = var.is_temporary
 
   global_secondary_indexes = [
     {
@@ -271,6 +282,7 @@ module "document_builds" {
   sort_key      = "pageNumber"
   sort_key_type = "N"
   ttl_attribute = "ttl"
+  is_temporary  = var.is_temporary
 
   global_secondary_indexes = [
     {
@@ -303,8 +315,9 @@ module "ocr_mapping_queue" {
 # --- Analytics (Athena + Glue) ---
 
 module "metrics_bucket" {
-  source = "../../modules/storage"
-  name   = "${local.service_name}-metrics"
+  source       = "../../modules/storage"
+  name         = "${local.service_name}-metrics"
+  is_temporary = var.is_temporary
 
   lifecycle_rules = [
     {
@@ -331,6 +344,7 @@ module "analytics" {
   name                = "${local.service_name}-analytics"
   results_bucket_name = "${local.service_name}-athena-results"
   metrics_bucket_name = module.metrics_bucket.bucket_name
+  is_temporary        = var.is_temporary
 }
 
 # --- Config (SSM Parameters) ---
@@ -397,8 +411,9 @@ module "demo_ui" {
 }
 
 module "identity_provider" {
-  source = "../../modules/identity-provider"
-  name   = "${local.service_name}-console"
+  source       = "../../modules/identity-provider"
+  name         = "${local.service_name}-console"
+  is_temporary = var.is_temporary
 
   callback_urls = [
     "http://localhost:3000/callback",

@@ -3394,6 +3394,88 @@
       }
     ]
   },
+  "Tradesman-License-Application": {
+    "category": "professional_licenses",
+    "description": "An application for a trade or professional license, such as an electrician, plumber, HVAC, or general contractor license. Used to verify an applicant's pending or requested trade licensure.",
+    "document_type": "Tradesman-License-Application",
+    "fields": [
+      {
+        "description": "The name of the applicant's business or employer, if listed on the application.",
+        "name": "business_name",
+        "type": "string"
+      },
+      {
+        "description": "The type of application, normalized to exactly one of: New, Renewal, Reinstatement, or Reciprocity - based on the checked box or title text, even if the printed wording differs slightly.",
+        "name": "application_type",
+        "type": "string"
+      },
+      {
+        "description": "The applicant's date of birth. YYYY-MM-DD format.",
+        "name": "date_of_birth",
+        "type": "string"
+      },
+      {
+        "description": "The applicant's existing license number if this is a renewal, reinstatement, or reciprocity application. Extract exactly as printed, including letters and dashes. Leave empty for new applications.",
+        "name": "existing_license_number",
+        "type": "string"
+      },
+      {
+        "description": "The total years of trade experience the applicant reports, if stated.",
+        "name": "years_of_experience",
+        "type": "number"
+      },
+      {
+        "description": "The applicant's phone number. Extract exactly as shown.",
+        "name": "applicant_phone",
+        "type": "string"
+      },
+      {
+        "description": "The full name of the person applying for the license.",
+        "name": "applicant_name",
+        "type": "string"
+      },
+      {
+        "description": "The license level or classification being requested, such as Apprentice, Journeyman, Master, or Contractor, as printed on the application.",
+        "name": "license_class",
+        "type": "string"
+      },
+      {
+        "description": "The trade or occupation the license is being applied for, such as Electrician, Plumber, HVAC, or General Contractor, as printed on the application.",
+        "name": "trade",
+        "type": "string"
+      },
+      {
+        "description": "The name of the state board, department, or agency the application is submitted to, typically in the header of the form.",
+        "name": "issuing_authority",
+        "type": "string"
+      },
+      {
+        "description": "The mailing or home address of the applicant.",
+        "name": "applicant_address",
+        "type": "string"
+      },
+      {
+        "description": "The date the application was signed or submitted. YYYY-MM-DD format.",
+        "name": "application_date",
+        "type": "string"
+      },
+      {
+        "description": "The applicant's email address.",
+        "name": "applicant_email",
+        "type": "string"
+      },
+      {
+        "description": "The application or license fee amount stated on the form.",
+        "name": "application_fee",
+        "type": "number"
+      },
+      {
+        "description": "The date of the licensing exam the applicant has taken or is scheduled for, if listed. YYYY-MM-DD format.",
+        "name": "exam_date",
+        "type": "string"
+      }
+    ]
+  },
   "Trust-Fund-Statement": {
     "category": "assets",
     "description": "A trust account statement issued by a trustee or trust company, showing balance and distributions. Used to verify trust-fund asset value.",

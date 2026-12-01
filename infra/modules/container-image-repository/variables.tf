@@ -24,3 +24,9 @@ variable "max_image_count" {
     error_message = "max_image_count must be at least 1."
   }
 }
+
+variable "is_temporary" {
+  type        = bool
+  description = "When true, the repository can be destroyed even if it still contains images."
+  default     = false
+}

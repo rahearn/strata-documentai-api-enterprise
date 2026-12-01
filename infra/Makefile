@@ -1,6 +1,7 @@
 .PHONY: \
 	infra-apply \
 	infra-bootstrap \
+	infra-create-admin \
 	infra-deploy \
 	infra-destroy \
 	infra-format \
@@ -68,6 +69,7 @@ infra-deploy: ## Build, push image, and deploy for $ENVIRONMENT
 	echo "Region: $$REGION" && \
 	aws ecr get-login-password --region $$REGION $(AWS_ARGS) | docker login --username AWS --password-stdin $$ECR_URL && \
 	docker build --platform linux/amd64 -f ../documentai-api/Dockerfile.lambda \
+		--provenance=false \
 		--build-arg IMAGE_TAG=$$IMAGE_TAG \
 		--build-arg BUILT_AT=$$(date -u +%Y-%m-%dT%H:%M:%SZ) \
 		-t $$ECR_URL:$$IMAGE_TAG ../documentai-api && \
@@ -81,6 +83,26 @@ infra-destroy: ## Destroy infrastructure for $ENVIRONMENT
 
 infra-output: ## Show Terraform outputs for $ENVIRONMENT
 	terraform -chdir="$(TF_DIR)" output
+
+infra-create-admin: ## Create a super-admin Cognito user (EMAIL=you@example.com [PASSWORD=...])
+	@test -n "$(EMAIL)" || (echo "Error: EMAIL is required, e.g. make create-admin EMAIL=you@example.com" && exit 1)
+	@POOL=$$(terraform -chdir="$(TF_DIR)" output -raw cognito_user_pool_id) && \
+	if aws cognito-idp admin-get-user --user-pool-id "$$POOL" --username "$(EMAIL)" $(AWS_ARGS) > /dev/null 2>&1; then \
+		echo "User $(EMAIL) already exists; adding to super-admin group"; \
+	else \
+		PW='$(PASSWORD)'; \
+		if [ -z "$$PW" ]; then PW="$$(openssl rand -base64 18 | tr -d '\n')Aa1!"; GENERATED=1; fi; \
+		aws cognito-idp admin-create-user --user-pool-id "$$POOL" --username "$(EMAIL)" \
+			--user-attributes Name=email,Value="$(EMAIL)" Name=email_verified,Value=true \
+			--message-action SUPPRESS $(AWS_ARGS) > /dev/null && \
+		aws cognito-idp admin-set-user-password --user-pool-id "$$POOL" --username "$(EMAIL)" \
+			--password "$$PW" --permanent $(AWS_ARGS) && \
+		echo "Created $(EMAIL) with a permanent password (the admin UI cannot handle Cognito's forced password change)" && \
+		if [ -n "$$GENERATED" ]; then echo "Generated password: $$PW"; fi; \
+	fi && \
+	aws cognito-idp admin-add-user-to-group --user-pool-id "$$POOL" --username "$(EMAIL)" \
+		--group-name super-admin $(AWS_ARGS) && \
+	echo "$(EMAIL) is now a super-admin in pool $$POOL"
 
 infra-format: ## Format Terraform code
 	terraform fmt -recursive .

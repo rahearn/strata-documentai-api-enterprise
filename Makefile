@@ -5,6 +5,7 @@
 	deploy-admin-ui \
 	deploy-demo-ui \
 	deploy-ui \
+	create-admin \
 	record-ui \
 	record-api-setup \
 	gifs-to-mp4 \
@@ -23,8 +24,8 @@
 .DEFAULT_GOAL := help
 
 ENVIRONMENT ?= dev
-AWS_PROFILE ?= nava-sandbox
-AWS_ARGS := --profile $(AWS_PROFILE)
+AWS_PROFILE ?= default
+AWS_ARGS := $(if $(AWS_PROFILE),--profile $(AWS_PROFILE))
 TF_DIR := infra/environments/$(ENVIRONMENT)
 MEDIA_DIR := docs/documentai-api/media
 
@@ -33,6 +34,9 @@ deploy: deploy-infra deploy-ui
 
 deploy-infra: ## Deploy infrastructure (Docker image + Terraform)
 	$(MAKE) -C infra infra-deploy ENVIRONMENT=$(ENVIRONMENT) AWS_PROFILE=$(AWS_PROFILE)
+
+create-admin: ## Create a super-admin user (EMAIL=you@example.com)
+	$(MAKE) -C infra infra-create-admin ENVIRONMENT=$(ENVIRONMENT) AWS_PROFILE=$(AWS_PROFILE) EMAIL=$(EMAIL)
 
 deploy-api: ## Build and deploy API from current working directory
 	$(MAKE) -C infra infra-deploy ENVIRONMENT=$(ENVIRONMENT) AWS_PROFILE=$(AWS_PROFILE) \

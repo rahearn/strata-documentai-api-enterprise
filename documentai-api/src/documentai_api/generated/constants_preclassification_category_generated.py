@@ -8,4 +8,5 @@ class PreclassificationCategory(StrEnum):
     EXPENSES = "expenses"
     IDENTITY = "identity"
     INCOME = "income"
+    PROFESSIONAL_LICENSES = "professional_licenses"
     SUPPORTING_RECORDS = "supporting_records"

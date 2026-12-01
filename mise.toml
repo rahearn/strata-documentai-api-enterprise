@@ -1,0 +1,5 @@
+[tools]
+awscli = "latest"
+python = "3"
+terraform = "1.17"
+uv = "latest"

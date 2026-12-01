@@ -18,6 +18,12 @@ variable "bda_region" {
   default = "us-east-1"
 }
 
+variable "is_temporary" {
+  type        = bool
+  description = "Mark this environment as ephemeral: disables DynamoDB/Cognito deletion protection and lets S3 buckets and the ECR repository be destroyed while non-empty."
+  default     = true
+}
+
 variable "image_tag" {
   type        = string
   description = "Container image tag to deploy"
@@ -42,7 +48,7 @@ variable "slack_config" {
 variable "google_sso_enabled" {
   type        = bool
   description = "Enable Google SSO. Requires SSM params /{project}/{env}/google-oauth-client-id and google-oauth-client-secret to be pre-created."
-  default     = true
+  default     = false
 }
 
 variable "google_allowed_domains" {

@@ -1,0 +1,84 @@
+{
+  "description": "An application for a trade or professional license, such as an electrician, plumber, HVAC, or general contractor license. Used to verify an applicant's pending or requested trade licensure.",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "class": "Tradesman-License-Application",
+  "definitions": {},
+  "properties": {
+    "applicant_name": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The full name of the person applying for the license."
+    },
+    "applicant_address": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The mailing or home address of the applicant."
+    },
+    "applicant_phone": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The applicant's phone number. Extract exactly as shown."
+    },
+    "applicant_email": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The applicant's email address."
+    },
+    "date_of_birth": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The applicant's date of birth. YYYY-MM-DD format."
+    },
+    "trade": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The trade or occupation the license is being applied for, such as Electrician, Plumber, HVAC, or General Contractor, as printed on the application."
+    },
+    "license_class": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The license level or classification being requested, such as Apprentice, Journeyman, Master, or Contractor, as printed on the application."
+    },
+    "application_type": {
+      "type": "string",
+      "inferenceType": "inferred",
+      "instruction": "The type of application, normalized to exactly one of: New, Renewal, Reinstatement, or Reciprocity - based on the checked box or title text, even if the printed wording differs slightly."
+    },
+    "existing_license_number": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The applicant's existing license number if this is a renewal, reinstatement, or reciprocity application. Extract exactly as printed, including letters and dashes. Leave empty for new applications."
+    },
+    "issuing_authority": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The name of the state board, department, or agency the application is submitted to, typically in the header of the form."
+    },
+    "application_date": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The date the application was signed or submitted. YYYY-MM-DD format."
+    },
+    "application_fee": {
+      "type": "number",
+      "inferenceType": "explicit",
+      "instruction": "The application or license fee amount stated on the form."
+    },
+    "years_of_experience": {
+      "type": "number",
+      "inferenceType": "explicit",
+      "instruction": "The total years of trade experience the applicant reports, if stated."
+    },
+    "business_name": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The name of the applicant's business or employer, if listed on the application."
+    },
+    "exam_date": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The date of the licensing exam the applicant has taken or is scheduled for, if listed. YYYY-MM-DD format."
+    }
+  }
+}
