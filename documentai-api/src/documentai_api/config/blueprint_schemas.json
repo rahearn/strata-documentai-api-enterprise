@@ -3405,6 +3405,11 @@
         "type": "string"
       },
       {
+        "description": "Whether the applicant has ever been subject to disciplinary action (such as license suspension, revocation, or sanction). The application asks this with separate Yes and No checkboxes: true if the Yes box is checked, false if the No box is checked. Leave empty if neither or both boxes are checked.",
+        "name": "has_disciplinary_action",
+        "type": "boolean"
+      },
+      {
         "description": "The type of application, normalized to exactly one of: New, Renewal, Reinstatement, or Reciprocity - based on the checked box or title text, even if the printed wording differs slightly.",
         "name": "application_type",
         "type": "string"
@@ -3442,6 +3447,11 @@
       {
         "description": "The trade or occupation the license is being applied for, such as Electrician, Plumber, HVAC, or General Contractor, as printed on the application.",
         "name": "trade",
+        "type": "string"
+      },
+      {
+        "description": "The qualification pathway the applicant selected to qualify for the master exam tradesman license. The application lists several requirement options as checkboxes and only one may be selected. Return a brief summary of the text of the checked option (for example, the type and amount of experience or education it requires), not the full verbatim text. Leave empty if no option is checked or more than one is checked.",
+        "name": "master_exam_qualification",
         "type": "string"
       },
       {
